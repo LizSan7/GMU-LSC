@@ -15,27 +15,27 @@ import java.util.List;
 @EnableWebSecurity
 public class MainSecurity {
     @Bean
-    public SecurityFilterChain doFilter(HttpSecurity http) throws Exception{
-        http.csrf(AbstractHttpConfigurer::disable).cors(c -> c.configurationSource(corsRegistry()))
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/**").permitAll()
-                        .anyRequest().authenticated()
+        public SecurityFilterChain doFilter(HttpSecurity http) throws Exception{
+            http.csrf(AbstractHttpConfigurer::disable).cors(c -> c.configurationSource(corsRegistry()))
+                    .authorizeHttpRequests(auth -> auth
+                            .requestMatchers("/**").permitAll()
+                            .anyRequest().authenticated()
 
 
-                );
-        return http.build();
-    }
+                    );
+            return http.build();
+        }
 
-    private CorsConfigurationSource corsRegistry() {
-        CorsConfiguration conf = new CorsConfiguration();
-        conf.setAllowedOrigins(List.of("*"));
-        conf.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        conf.setAllowedHeaders(List.of("Accept", "Content-Type", "Authorization"));
-        conf.setAllowCredentials(false);
+        private CorsConfigurationSource corsRegistry() {
+            CorsConfiguration conf = new CorsConfiguration();
+            conf.setAllowedOrigins(List.of("*"));
+            conf.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+            conf.setAllowedHeaders(List.of("Accept", "Content-Type", "Authorization"));
+            conf.setAllowCredentials(false);
 
-        UrlBasedCorsConfigurationSource src = new UrlBasedCorsConfigurationSource();
-        src.registerCorsConfiguration("/**", conf);
+            UrlBasedCorsConfigurationSource src = new UrlBasedCorsConfigurationSource();
+            src.registerCorsConfiguration("/**", conf);
 
-        return src;
-    }
+            return src;
+        }
 }

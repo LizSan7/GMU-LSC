@@ -140,7 +140,7 @@ public class UserService {
 
         if(found != null){
             try{
-
+                studentRepository.deleteById(found.getStudent().getId());
                 userRepository.deleteById(found.getId());
 
                 body = new APIResponse("Operación exitosa", HttpStatus.OK);

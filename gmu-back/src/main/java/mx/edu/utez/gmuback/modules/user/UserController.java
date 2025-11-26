@@ -34,7 +34,7 @@ public class UserController {
         return userService.updateUser(dto);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("")
     public ResponseEntity<APIResponse> deleteUser(@RequestBody UpdateUserDto dto){
         return userService.deleteUser(dto);
     }

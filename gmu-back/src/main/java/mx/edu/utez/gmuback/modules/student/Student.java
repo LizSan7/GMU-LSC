@@ -25,7 +25,7 @@ public class Student {
     @Column(name = "full_name", nullable = false)
     private String fullName;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "id_user", unique = true)
     private User user;
 }

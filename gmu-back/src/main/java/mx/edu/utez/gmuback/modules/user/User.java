@@ -32,7 +32,7 @@ public class User {
     @Column(name = "rol", nullable = false)
     private String rol;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "user")
     @JsonIgnore
     private Student student;
 
